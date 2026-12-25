@@ -17,6 +17,37 @@ Calculate the portfolio variance (V) which uses the quadratic form which account
 ```math
 \sigma_p^2 = \mathbf{w}^{T}\Sigma\mathbf{w}
 ```
+I then square rooted this value to get the standard deviation
+```math
+\sigma_p=\sqrt{\mathbf{w}^{T}\Sigma\mathbf{w}}
+```
+This represents the risk/volatility of our portfolio
+
+Expected return:
+Expected return is the return of our portfolio simply based of the weight of each stock and its mean annual return, independent of its volatility.
+I calculated it using the formula:
+```math
+E(R_p) = \sum_{i=1}^{n}w_i\mu_i
+```
+This represents the return we should get assuming the assets undergo no shocks and returns stay close to the average
+
+Sharpe ratio:
+The sharpe ratio is the ratio of the risk premium return (the theoretical extra return you get from taking a risk) to the standard deviation of our portfolio.
+The risk premium is the difference between the expected return and ten-year US bond market return (which is seen as a risk free investment)
+The sharpe ratio represents how much larger the return is compared to the risk you take, essentially telling us if an investment is worth it
+```math
+S_p = \frac{E(R_p)-R_f}{\sigma_p}
+```
+
+Now I create a function that finds the weights that maximise the sharpe ratio, these are the optimum weights
+
+I did this by creating the negative sharpe ratio and then finding the minimum sharpe ratio (since python does have a maximum funciton)
+```math
+\min_{\mathbf{w}}(-S_p)
+```
+
+I set the constraints so that all the weights added to 1 and set the bounds so the maximum weight could be 50%.
+
 
 
 
